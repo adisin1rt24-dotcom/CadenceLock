@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadenceLock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>🔐 CadenceLock</h1>
+    <p class="subtitle">Your typing rhythm is your password.</p>
+
+    <section class="panel">
+      <h2>Step 1 — Enroll</h2>
+      <input id="passphrase" type="text"
+        placeholder="Create your passphrase" autocomplete="off">
+      <button id="enrollBtn">Record Rhythm</button>
+      <p id="enrollStatus">Type the same passphrase 3 times.</p>
+      <p id="count">Attempts: 0 / 3</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 2 — Verify</h2>
+      <input id="verifyInput" type="text"
+        placeholder="Type your passphrase" autocomplete="off">
+      <label for="tolerance">
+        Tolerance: <span id="toleranceValue">30</span>%
+      </label>
+      <input id="tolerance" type="range" min="5" max="60" value="30">
+      <button id="verifyBtn">Verify Identity</button>
+      <h3 id="result">Waiting for verification...</h3>
+    </section>
+
+    <section class="panel">
+      <h2>Typing Rhythm</h2>
+      <div id="rhythm"></div>
+      <p id="score">Similarity: --</p>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Attempts</h2>
+      <ul id="history"></ul>
+    </section>
+
+    <button id="resetBtn" class="reset">Reset Profile</button>
+  </main>
+
+  <script src="index.mjs"></script>
+</body>
+</html>
